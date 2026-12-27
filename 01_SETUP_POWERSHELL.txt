@@ -1,0 +1,82 @@
+SETUP — ESEGUI IN POWERSHELL, UNA RIGA ALLA VOLTA
+
+1. PREREQUISITI
+Controlla Node.js, npm e Git:
+node -v
+npm -v
+git --version
+
+Usa una versione LTS recente di Node.js, almeno 22.20 (richiesta dalla CLI skills al momento della preparazione). Se mancano Node o Git, installali dai siti ufficiali https://nodejs.org/ e https://git-scm.com/. Non cambiare le policy di sicurezza di Windows per aggirare errori; se PowerShell blocca npm.ps1, usa npm.cmd e npx.cmd al posto di npm e npx.
+
+2. NUOVO PROGETTO
+Apri PowerShell nella cartella in cui vuoi creare il progetto, non nella root del sito attuale:
+npx create-next-app@latest riccardos-world --ts --tailwind --eslint --app --src-dir --use-npm --import-alias "@/*" --yes
+cd riccardos-world
+
+Se non è stato inizializzato Git:
+git init
+
+Controlla l'app:
+npm run dev
+
+Apri http://localhost:3000, poi Ctrl+C per fermare il server.
+Non sovrascrivere il repository o il sito già online.
+
+3. SKILL MINIME (INSTALLAZIONE LOCALE SOLO PER CODEX)
+Le skill sono istruzioni, non dipendenze runtime. Non installare l'intero catalogo Three.js. Inizia da queste tre; esegui le righe singolarmente e controlla la preview delle skill prima di confermare. Leggi SKILL.md e verifica eventuali script di terze parti.
+
+npx skills add anthropics/skills --skill frontend-design -a codex
+npx skills add cloudai-x/threejs-skills --skill threejs-react-three-fiber -a codex
+npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a codex
+
+Controlla:
+npx skills list
+
+Se una skill è stata rinominata, usa:
+npx skills add cloudai-x/threejs-skills --list
+npx skills add vercel-labs/agent-skills --list
+npx skills add anthropics/skills --list
+
+Scegli solo la corrispondente skill effettivamente disponibile; non installare tutta la raccolta per aggirare l'errore. Se non funziona, Codex può usare direttamente la documentazione ufficiale Three.js/R3F.
+
+4. OPZIONALI — SOLO QUANDO SERVONO
+Verso la revisione UX:
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex
+
+Per controllo browser, usa prima quello già disponibile nel tuo Codex. Se manca, puoi usare Playwright come dipendenza di sviluppo oppure il suo CLI:
+npm install -D @playwright/test
+npx playwright install chromium
+
+Se vuoi installare la skill Playwright CLI separatamente, segui la documentazione ufficiale del suo repository Microsoft: https://github.com/microsoft/playwright-cli.
+Non installare contemporaneamente più soluzioni di testing inutili.
+
+5. LIBRERIE RUNTIME
+Non installarle ancora. Fai controllare a Codex package.json e la compatibilità React/Next.js, poi fagli installare solamente:
+three
+@react-three/fiber
+@react-three/drei
+@types/three come devDependency se necessario
+
+GSAP + ScrollTrigger: aggiungerli solo se il controller nativo dello scroll è insufficiente.
+Niente Blender, Unity, Rapier, Zustand, Lenis, postprocessing o altre librerie di default. Possono essere valutate solo se realmente indispensabili.
+
+6. FILE DI PROGETTO
+Copia nella root AGENTS.md, 02_MASTER_PROMPT.txt e 03_PROMPT_PER_FASI.txt dal kit.
+Crea references/ per i contenuti del portfolio e 2-3 immagini di riferimento, se disponibili.
+Conserva i file di configurazione e package-lock.json nel repository; non committare segreti.
+Prima dell'implementazione fai il primo commit se necessario.
+
+7. AVVIO CODEX
+Se usi Codex CLI e non l'hai già installato:
+npm install -g @openai/codex
+
+Dalla root del progetto:
+codex
+
+Accedi con ChatGPT Plus. Se hai un'API key configurata, verifica di usare il login ChatGPT e non la fatturazione API.
+Alternativa: usa l'app Codex e apri la cartella del progetto.
+Per confermare contesto e quota, nella CLI usa /status (se disponibile).
+Per la quota effettiva, controlla Impostazioni > Utilizzo in ChatGPT.
+
+PRIMO PROMPT:
+Leggi AGENTS.md e 02_MASTER_PROMPT.txt. Esegui solamente la fase A, poi fermati.

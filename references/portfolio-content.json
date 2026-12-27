@@ -1,0 +1,504 @@
+{
+	"profile": {
+		"siteName": "Riccardo’s World",
+		"firstName": "Riccardo",
+		"lastName": "Nuzzone",
+		"headline": "Senior Front-End Engineer",
+		"intro": "I build front ends with Angular and React for banking and public services.",
+		"email": "riccadonuzz@yahoo.it",
+		"links": [
+			{
+				"label": "LinkedIn",
+				"url": "https://www.linkedin.com/in/riccardo-nuzzone-5627b8b8"
+			},
+			{
+				"label": "GitHub",
+				"url": "https://github.com/riccardonuzz"
+			}
+		]
+	},
+	"skills": [
+		{
+			"name": "JavaScript",
+			"icon": "/techs/js.png",
+			"description": "Programming language for interactive web applications."
+		},
+		{
+			"name": "ES6+",
+			"icon": "/techs/ecmascript.png",
+			"description": "Modern JavaScript syntax and language features."
+		},
+		{
+			"name": "TypeScript",
+			"icon": "/techs/typescript.svg",
+			"description": "Typed JavaScript for web applications."
+		},
+		{
+			"name": "React",
+			"icon": "/techs/react.png",
+			"description": "School meal services for Italian municipalities at ACME Italia.",
+			"featuredOrder": 2
+		},
+		{
+			"name": "Next.js",
+			"icon": "/techs/nextjs.png",
+			"description": "Online booking for pet grooming appointments on Toelo.",
+			"featuredOrder": 3
+		},
+		{
+			"name": "Angular",
+			"icon": "/techs/angular.png",
+			"description": "Banking interfaces for factoring, built with Angular Material and RxJS.",
+			"featuredOrder": 1
+		},
+		{
+			"name": "Rx.js",
+			"icon": "/techs/rxjs.png",
+			"description": "Reactive programming with observable streams."
+		},
+		{
+			"name": "Redux",
+			"icon": "/techs/redux.svg",
+			"description": "Predictable state management for applications."
+		},
+		{
+			"name": "HTML5",
+			"icon": "/techs/html5.png",
+			"description": "Semantic markup for web pages and applications."
+		},
+		{
+			"name": "CSS3",
+			"icon": "/techs/css3.png",
+			"description": "Responsive layouts and visual styling for the web."
+		},
+		{
+			"name": "Tailwind",
+			"icon": "/techs/tailwind.png",
+			"description": "Utility-first CSS for building interfaces."
+		},
+		{
+			"name": "Bootstrap",
+			"icon": "/techs/bootstrap.png",
+			"description": "CSS toolkit for responsive interfaces."
+		},
+		{
+			"name": "React Native",
+			"icon": "/techs/react.png",
+			"description": "Framework for building native mobile interfaces with React."
+		},
+		{
+			"name": "Figma",
+			"icon": "/techs/figma.svg",
+			"description": "Interface design and prototyping tool."
+		}
+	],
+	"experiences": [
+		{
+			"company": "Finomnia",
+			"projects": [
+				{
+					"name": "K4F 3.0",
+					"description": "Actually involved in development process of banking solutions for factoring practices which communicates with other several banking services. Management app is developed using Angular as front - end framework and Angular Material as UI library."
+				}
+			],
+			"role": "Senior Front-End Developer",
+			"location": "Bari (remote)",
+			"from": "01/2025",
+			"to": "TODAY",
+			"technologies": [
+				{
+					"name": "Angular",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "Angular material",
+					"icon": "/techs/angularmaterial.svg"
+				},
+				{
+					"name": "Rx.js",
+					"icon": "/techs/rxjs.png"
+				}
+			],
+			"signLabel": "Finomnia",
+			"trailSlot": 1
+		},
+		{
+			"company": "Lutech S.p.a. (Finwave)",
+			"projects": [
+				{
+					"name": "PEF 3.0",
+					"description": "Actually involved in development process of banking solutions for factoring sector which communicates with other several banking services. Management app is developed using Angular as front - end framework and Angular Material as UI library. The project also implies the coordination of two resources as a lead front-end developer."
+				}
+			],
+			"role": "Lead Front-End Developer",
+			"location": "Bari (remote)",
+			"from": "10/2022",
+			"to": "12/2024",
+			"technologies": [
+				{
+					"name": "Angular",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "Angular material",
+					"icon": "/techs/angularmaterial.svg"
+				},
+				{
+					"name": "Rx.js",
+					"icon": "/techs/rxjs.png"
+				}
+			],
+			"signLabel": "Lutech",
+			"trailSlot": 2
+		},
+		{
+			"company": "ACME Italia (Gruppo Progetti & Soluzioni)",
+			"projects": [
+				{
+					"name": "Omnibus",
+					"description": "A school refectories management software for italian public administrations. Customers can subscribe to multiple services through the front office application while the back office one allows employees to manage them."
+				},
+				{
+					"name": "Logger",
+					"description": "Node.js logger with high performance optimizations with Node.js clustering, express, MongoDb and Pm2"
+				}
+			],
+			"role": "Senior Front-End Developer",
+			"location": "Bari (remote)",
+			"from": "07/2021",
+			"to": "10/2022",
+			"technologies": [
+				{
+					"name": "React",
+					"icon": "/techs/react.png"
+				},
+				{
+					"name": "SWR",
+					"icon": "/techs/swr.png"
+				},
+				{
+					"name": "StoryBook",
+					"icon": "/techs/storybook.svg"
+				},
+				{
+					"name": "Rollup",
+					"icon": "/techs/rollup.jpg"
+				},
+				{
+					"name": "Sass",
+					"icon": "/techs/sass.png"
+				},
+				{
+					"name": "Formik",
+					"icon": "/techs/formik.png"
+				},
+				{
+					"name": "Yup",
+					"icon": ""
+				},
+				{
+					"name": "Bootstrap Italia",
+					"icon": "/techs/bootstrapitalia.png"
+				},
+				{
+					"name": "Node.js",
+					"icon": "/techs/nodejs.png"
+				},
+				{
+					"name": "Express",
+					"icon": "/techs/express.jpg"
+				},
+				{
+					"name": "MongoDB",
+					"icon": "/techs/mongodb.png"
+				},
+				{
+					"name": "PM2",
+					"icon": "/techs/pm2.png"
+				},
+				{
+					"name": "SCRUM",
+					"icon": "/techs/scrum.svg"
+				}
+			],
+			"signLabel": "ACME Italia",
+			"trailSlot": 3
+		},
+		{
+			"company": "Objectway S.p.a.",
+			"projects": [
+				{
+					"name": "Eximius",
+					"description": "Development of an application for investing portfolios management. We worked on its conversion to Angular 11 (the app was built on top of Angular.js) keeping compatibility with Angular.js. The development process has been setted up with SCRUM framework and common AGILE practices."
+				}
+			],
+			"role": "Front-End Developer",
+			"location": "Bari (remote)",
+			"from": "05/2020",
+			"to": "07/2021",
+			"technologies": [
+				{
+					"name": "Angular",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "Angular.js",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "Webpack",
+					"icon": "/techs/webpack.png"
+				},
+				{
+					"name": "Kendo UI",
+					"icon": "/techs/kendoui.png"
+				},
+				{
+					"name": "jQuery",
+					"icon": "/techs/jquery.png"
+				},
+				{
+					"name": "TypeScript",
+					"icon": "/techs/typescript.svg"
+				},
+				{
+					"name": "SCRUM",
+					"icon": "/techs/scrum.svg"
+				}
+			],
+			"signLabel": "Objectway",
+			"trailSlot": 4
+		},
+		{
+			"company": "Modis",
+			"projects": [
+				{
+					"name": "Wolters Kluwer Italia",
+					"description": "IT consultancy for Wolters Kluwer Italia as a Front - End Developer. I am working on a management platform for notaries. Technologies: Angular 8, TypeScript, DevExpress, JQuery, Webpack, Rollup. The development process has been setted up with SCRUM framework."
+				},
+				{
+					"name": "Auriga S.p.a.",
+					"description": "IT consultancy for Auriga S.P.A. as a Frontend Developer. I'm working on a management platform for several banks using TypeScript, React.js, Redux, Redux Saga, Webpack, Umi.js, Ant Design, Node.js, Less, Lerna, Rollup, Jitsi Meet, Guacamole. The development process has been setted up with SCRUM framework."
+				}
+			],
+			"role": "Front-End Developer",
+			"location": "Bari (remote)",
+			"from": "04/2019",
+			"to": "05/2020",
+			"technologies": [
+				{
+					"name": "Angular",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "Rx.js",
+					"icon": "/techs/rxjs.png"
+				},
+				{
+					"name": "TypeScript",
+					"icon": "/techs/typescript.svg"
+				},
+				{
+					"name": "jQuery",
+					"icon": "/techs/jquery.png"
+				},
+				{
+					"name": "Webpack",
+					"icon": "/techs/webpack.png"
+				},
+				{
+					"name": "Rollup",
+					"icon": "/techs/rollup.jpg"
+				},
+				{
+					"name": "SCRUM",
+					"icon": "/techs/scrum.svg"
+				},
+				{
+					"name": "Node.js",
+					"icon": "/techs/nodejs.png"
+				},
+				{
+					"name": "React",
+					"icon": "/techs/react.png"
+				},
+				{
+					"name": "Redux",
+					"icon": "/techs/redux.svg"
+				},
+				{
+					"name": "Formik",
+					"icon": "/techs/formik.png"
+				},
+				{
+					"name": "Yup",
+					"icon": ""
+				},
+				{
+					"name": "Less",
+					"icon": "/techs/less.webp"
+				},
+				{
+					"name": "Lerna",
+					"icon": "/techs/lerna.png"
+				}
+			],
+			"signLabel": "Modis",
+			"trailSlot": 5
+		},
+		{
+			"company": "Reason (startup)",
+			"projects": [
+				{
+					"name": "Reason",
+					"description": "I worked on an application that allows to track donations to no - profit organizations using blockchain technologies. The development process has been setted up with SCRUM framework."
+				}
+			],
+			"role": "Front-End Developer",
+			"location": "Milano (remote)",
+			"from": "04/2019",
+			"to": "09/2019",
+			"technologies": [
+				{
+					"name": "SCRUM",
+					"icon": "/techs/scrum.svg"
+				},
+				{
+					"name": "Node.js",
+					"icon": "/techs/nodejs.png"
+				},
+				{
+					"name": "React",
+					"icon": "/techs/react.png"
+				},
+				{
+					"name": "Redux",
+					"icon": "/techs/redux.svg"
+				},
+				{
+					"name": "Material UI",
+					"icon": "/techs/materialui.png"
+				},
+				{
+					"name": "Moment",
+					"icon": "/techs/moment.png"
+				},
+				{
+					"name": "Chart.js",
+					"icon": "/techs/chartjs.png"
+				}
+			],
+			"signLabel": "Reason",
+			"trailSlot": 6
+		}
+	],
+	"projects": [
+		{
+			"name": "Toelo",
+			"description": "Toelo.it is an Italian platform that allows pet owners to book grooming services for their animals (dogs, cats etc.), either at grooming salons or via mobile/home appointments. Users can search by location and schedule an appointment quickly. The platform is also part of Vety SRL, linking it to the broader pet care network.",
+			"image": "/projects/toelo.png",
+			"link": "https://www.toelo.it",
+			"technologies": [
+				{
+					"name": "React",
+					"icon": "/techs/react.png"
+				},
+				{
+					"name": "Next.js",
+					"icon": "/techs/nextjs.png"
+				},
+				{
+					"name": "Stripe",
+					"icon": "/techs/stripe.png"
+				},
+				{
+					"name": "TypeScript",
+					"icon": "/techs/typescript.svg"
+				},
+				{
+					"name": "Leaflet",
+					"icon": "/techs/leaflet.jpg"
+				},
+				{
+					"name": "Shadcn",
+					"icon": "/techs/shadcn.png"
+				},
+				{
+					"name": "Tailwind",
+					"icon": "/techs/tailwind.png"
+				}
+			],
+			"labSlot": 1,
+			"summary": "Book pet grooming at home or at a salon.",
+			"showLink": false
+		},
+		{
+			"name": "Covid-19 dashboard",
+			"description": "Really enjoyed developing this dashboard during Covid-19 pandemic using Italy government's open data. Every counter/chart is presented as a draggable and resizable widget and the entire dashboard can be customized by positioning elements wherever the user wants to. It also supports theme switching with dark and light mode.",
+			"image": "/projects/covid19dashboard.png",
+			"link": "https://riccardonuzz.github.io/covid19-dashboard/",
+			"technologies": [
+				{
+					"name": "Angular",
+					"icon": "/techs/angular.png"
+				},
+				{
+					"name": "TypeScript",
+					"icon": "/techs/typescript.svg"
+				},
+				{
+					"name": "Leaflet",
+					"icon": "/techs/leaflet.jpg"
+				},
+				{
+					"name": "Angular Gridster",
+					"icon": ""
+				}
+			],
+			"labSlot": 2,
+			"summary": "Explore COVID-19 data for Italy with movable charts.",
+			"signLabel": "COVID-19"
+		},
+		{
+			"name": "Mensa ADISU Bari",
+			"description": "Worked on this project when I still was a student. The application available on Google Play Store, provides informations about daily lunch/dinner meals in the academic refectories.",
+			"image": "/projects/mensaadisu.png",
+			"link": "https://riccardonuzz.github.io/mensa-adisu-bari/",
+			"technologies": [
+				{
+					"name": "JavaScript",
+					"icon": "/techs/js.png"
+				},
+				{
+					"name": "ES6+",
+					"icon": "/techs/ecmascript.png"
+				},
+				{
+					"name": "React",
+					"icon": "/techs/react.png"
+				},
+				{
+					"name": "Redux",
+					"icon": "/techs/redux.svg"
+				},
+				{
+					"name": "Material UI",
+					"icon": "/techs/materialui.png"
+				},
+				{
+					"name": "Moment",
+					"icon": "/techs/moment.png"
+				}
+			],
+			"labSlot": 3,
+			"summary": "Browse university lunch and dinner menus by date.",
+			"signLabel": "Mensa ADISU"
+		},
+		{
+			"name": "Evolve Workout",
+			"description": "AI-generated workout plans and progress tracking. Sign-in required.",
+			"link": "https://evolve-workout.vercel.app/",
+			"labSlot": 4
+		}
+	]
+}

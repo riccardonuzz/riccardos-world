@@ -1,0 +1,29 @@
+PROMPT BREVI DA COPIARE IN CODEX, UNO ALLA VOLTA
+Non inviarli tutti insieme. Se apri una sessione nuova, fai leggere AGENTS.md e PROGRESS.md; non incollare di nuovo tutto il brief.
+
+A — PRIMO AVVIO
+Leggi AGENTS.md e 02_MASTER_PROMPT.txt. Esegui solamente la fase A, poi fermati.
+
+B — DOPO APPROVAZIONE DEL CONCEPT
+Approvo DESIGN.md. Leggi AGENTS.md e PROGRESS.md ed esegui solamente la fase B del master brief. Crea la prima ambientazione 3D procedurale con avatar, camera, scroll nativo e introduzione HTML. Verifica in browser start/mid/end e scroll inverso su desktop e mobile, senza estendere il mondo. Massimo due passaggi di rifinitura mirati. Aggiorna PROGRESS.md e fermati.
+
+C — RIFINITURA
+Leggi PROGRESS.md. Modifica solo questi aspetti della prima scena: [inserisci una lista breve e concreta]. Mantieni invariati architettura, camera e parti approvate salvo se necessario alla correzione. Mostrami evidenze del risultato, aggiorna PROGRESS.md e fermati.
+
+D1 — SKILLS
+Leggi AGENTS.md, DESIGN.md e PROGRESS.md. Aggiungi soltanto Tech Village / Skills riusando componenti e palette approvati. Mantieni continuità del percorso, camera, HTML e navigazione. Non riscrivere il primo livello. Verifica il nuovo tratto e aggiorna PROGRESS.md.
+
+D2 — EXPERIENCE
+Aggiungi soltanto Career Trail / Work Experience al mondo esistente, usando i contenuti professionali verificati e componenti 3D riutilizzabili. Testa la transizione e aggiorna PROGRESS.md. Stop.
+
+D3 — PROJECTS
+Aggiungi soltanto Creative Lab / Projects con contenuti e link verificati. Riutilizza geometrie e controller esistenti. Testa la transizione e aggiorna PROGRESS.md. Stop.
+
+D4 — CONTACT
+Aggiungi soltanto Overlook / Contact, conclusione del percorso con link e contatti verificati. Verifica il ritorno alle sezioni e aggiorna PROGRESS.md. Stop.
+
+E — QA
+Esegui solo la revisione di rilascio del master brief. Fai lint, typecheck, build e test browser mirati su desktop/mobile, scroll inverso, anchor links, accessibilità, reduced motion e fallback WebGL. Correggi bug effettivi senza redesign. Riporta test eseguiti, risultati misurati e limiti. Non pubblicare.
+
+RIPRESA DOPO RESET QUOTA
+Leggi soltanto AGENTS.md e PROGRESS.md per ricostruire lo stato. Dimmi in massimo 5 righe da dove ripartire. Non modificare file finché non confermo la fase successiva.

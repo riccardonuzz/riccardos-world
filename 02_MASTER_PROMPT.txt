@@ -1,0 +1,44 @@
+RICCARDO'S WORLD — MASTER BRIEF
+
+Act as a senior creative frontend engineer with expertise in real-time WebGL, procedural technical art, motion design, UX, accessibility and performance. Work as one main agent, using available relevant skills only when needed. Follow AGENTS.md throughout. Respond succinctly in Italian; source code and portfolio copy may be in English (retain existing site's language unless the owner specifies otherwise).
+
+GOAL
+Redesign riccardonuzzone.dev as an original, high-quality, scroll-driven 3D professional portfolio for Riccardo Nuzzone, Senior Front-End Developer. Make the site itself a demonstration of advanced frontend engineering. It must remain immediately useful to recruiters: they should not have to play a game to see qualifications or contact details.
+
+VISUAL DIRECTION
+Cozy voxel / stylized low-poly game aesthetic: soft-edged block terrain, grass, warm pastel architecture, toy-like vegetation, tiny original characters, hand-crafted details, soft daylight, ambient shadows, orthographic/isometric camera. A peaceful miniature world with a consistent palette. Pokemon Pokopia may be a general mood reference, not an asset or level template. Bruno Simon is a reference for technical creativity only, not for navigation. Do not reproduce any existing game design, character, prop, level, textures, logos (except legitimate portfolio technology identifiers), music or UI.
+Use actual 3D meshes, no 2D image posing as world, no prerecorded video. Create all character meshes, props, terrain, materials and animations procedurally in code using reusable components. Rounded voxel geometry can be generated with Drei or code-native geometry; build richer props from assembled shapes, intentional colors and silhouettes. The goal is charming handcrafted diorama quality, not just colored cubes.
+Avoid generic portfolio cards, neon cyberpunk, gradients, prominent decorative HUD, or dashboard styling.
+
+INTERACTION
+One interconnected 3D scene, one persistent canvas where practical. Native vertical document scrolling is the single primary control: the character moves on a deterministic world path; camera follows with authored look-at/position keyframes. Reverse scroll returns to previous positions without drift. Character walk cycles and transitions depend on path/scroll velocity; play idle when stopped. Avoid artificial scroll locking, forced loading screens, smooth-scroll hijack and physics unless absolutely necessary. HTML sections align with scene checkpoints and stay legible; support direct links/anchor navigation to chapters, keyboard and normal browser scrolling. No mandatory exploration.
+Camera should frame the character and scene with unobstructed space for real text, not fill every shot with props. Responsive framing on mobile; if scene is expensive, a simplified scene or text-first fallback must still show all content.
+
+WORLD STORYBOARD
+1. Introduction / Spawn Point — avatar leaves a small developer studio, inviting path and welcoming landscape. Name, senior frontend role, short verified intro, contact/experience links.
+2. Skills / Tech Village — original workshop buildings, little computers and technology-themed landmarks representing React, TypeScript, Next.js and Angular, with HTML descriptions that communicate actual expertise.
+3. Professional Experience / Career Trail — paths, bridges, checkpoints and evolving scenery represent real career steps. Use verified employers, roles and dates from the current portfolio or supplied CV. Flag discrepancies; never invent metrics or projects.
+4. Projects / Creative Lab — a handcrafted laboratory with screens/props representing selected real projects with functional links.
+5. Contact / Overlook — a peaceful final viewpoint with CV, GitHub, LinkedIn and contact links where verified.
+All chapters are in one coherent world rather than five disconnected mini-games. International/English presentation is preferred. The specific names above are working labels, not mandatory on-screen headings.
+
+TECHNICAL STRATEGY
+Use existing Next.js App Router, TypeScript, Tailwind and Git. Inspect package.json; choose compatible three, @react-three/fiber, @react-three/drei versions, add @types/three only as needed. Keep content server-rendered, isolate WebGL in a client component and dynamically load heavy code at an appropriate boundary. Start with one scroll progress controller using native scroll and refs; add GSAP ScrollTrigger only if the task concretely benefits. No Lenis, Zustand, Rapier, giant postprocessing stack, physics engine or external model pipeline without specific justification/approval.
+Create small clear modules: content data, world primitives/props, character rig and animation, scene layout, camera/path/scroll controller, HTML portfolio sections. Use seeded pseudo-random generation or explicit layouts so world doesn't change unpredictably or cause hydration mismatch. Reuse materials and geometries, instance repeated objects where worthwhile, cap DPR, minimize shadows and draw calls, update refs in useFrame instead of React state each frame. Render only as often as needed; ensure scroll/idle animations invalidate frames correctly. Handle context failure and reduced motion.
+Do not overengineer abstractions before two actual uses. Preserve the dependency lockfile; no paid assets or services.
+
+QUALITY TARGET
+Smooth and reversible scroll progression. Target roughly 60 FPS on capable desktop hardware as a goal, not an unverified claim. Profile actual devices later. Avoid layout shifts, text overlap, horizontal overflow, broken links and hydration errors. Show a functional accessible portfolio without WebGL. Use browser screenshots when available for visual critique, not endless blind iterations. Test representative viewports and reverse scrolling.
+Check content against actual portfolio/CV. The site currently online must not be changed before explicit deployment approval.
+
+PHASES / STOP CONDITIONS
+A. DESIGN ONLY: inspect only relevant repo files, optional user references and supplied profile info; propose ONE strong concept (not three unrelated alternatives), a concise visual palette, camera/path storyboard, proposed modules and immediate first-slice plan. Identify unknown profile details. Save a concise DESIGN.md and PROGRESS.md. No dependency installations or implementation yet. Stop for owner approval.
+B. VERTICAL SLICE: after approval, create ONLY the first scene + path toward a second checkpoint. Implement one charming procedural avatar, detailed studio, terrain, vegetation, lighting, camera and the real introduction HTML. Scroll reversibly moves the avatar and camera; desktop and mobile layouts work and text-only fallback is usable. Browser-check start/mid/end and reverse; do at most two targeted visual refinement passes, then stop with results and screenshots if available. No complete career/project world yet.
+C. REFINEMENT: adjust only the owner-approved visual issues in the slice; then establish reusable primitives and document chosen style. Do not add more world sections.
+D. EXTENSION: add only one chapter per request, reuse primitives, maintain scroll/path continuity and existing approved visuals. Validate chapter navigation and mobile. Stop after each.
+E. RELEASE QA: run lint, typecheck, production build and representative browser tests; verify accessibility, all real links/metadata, text fallback, scroll reversal, responsive layout and WebGL errors. Inspect the finished result, fix concrete issues, give a concise performance report (measured results only) and local deployment instructions. Do not deploy.
+
+DELIVERABLES
+Production-ready source, procedural 3D components, concise README, DESIGN.md/PROGRESS.md, dependency lockfile, tested paths and limitations. Only execute the current phase requested by the owner.
+
+START WITH PHASE A ONLY.

@@ -1,0 +1,26 @@
+STRATEGIA PER RESTARE NEL PLUS
+
+Nessuna stima garantita dei token: dipende dal modello, dal ragionamento, dal contesto, dalle iterazioni e dagli strumenti. Con Plus, ChatGPT e Codex possono condividere una quota; i limiti applicabili sono mostrati in Impostazioni > Utilizzo (all'atto della preparazione, 5 ore e settimanale per Plus con quota condivisa). Il consumo incluso non ha costo extra. Attendi il ripristino se esaurisci la quota; non acquistare crediti o reset a pagamento. Controlla se hai opzioni di acquisto automatico attive e, se necessario, disattivale. Accedi con ChatGPT, non API key. L'uso di API separatamente può comportare costi.
+
+PROCEDURA RACCOMANDATA
+- Prima dell'inizio controlla la quota residua, annotala e ricontrollala dopo la fase A e la fase B.
+- Usa un solo agente principale: i subagent non sono gratuiti e possono duplicare analisi e contesto.
+- Usa un livello di ragionamento medio o equivalente per architettura e scene complesse; basso/standard per modifiche semplici e alto solo per un problema specifico. Se disponibile un modello più economico/veloce, usalo per task semplici; verifica il lavoro.
+- Installa solo 3 skill all'inizio. Leggere tutte le skill e tutta la documentazione può consumare contesto. Aggiungi le altre solo in fase QA.
+- Un prompt lungo una sola volta; poi richieste brevi che rimandano ai file. Le istruzioni persistenti vanno in AGENTS.md; il progresso in PROGRESS.md.
+- Riusa la sessione per correzioni ravvicinate, ma se diventa molto lunga o confusa, aprine una nuova dopo il checkpoint. Non è automaticamente più economico: una nuova sessione deve rileggere il contesto, quindi mantienilo piccolo.
+- Fornisci 2-3 riferimenti visivi mirati, non decine di immagini o video.
+- Valuta tu il sito da localhost e comunica feedback precisi (es. "riduci del 20% l'altezza del tetto, rendi la luce meno dura"), invece di generiche richieste "rendilo migliore".
+- Non chiedere all'agente di fare più cicli di screenshot, ricerche, build e test senza necessità. Test mirati durante lo sviluppo, verifica completa a fine milestone.
+- Procedurale non significa necessariamente automaticamente più economico a livello di token: il costo è scrivere e rifinire la geometria. Risparmia riusando lo stesso sistema di props, materiali e animazioni.
+- Non committare output .next, node_modules o binari voluminosi. Non mandarli nel contesto.
+- Fai commit piccoli e leggibili alle milestone, prima delle modifiche rischiose.
+- Se la quota è bassa, interrompi codex e salva il checkpoint invece di lanciare una richiesta lunga. L'agente non può garantire un budget esatto né monitorare sempre i tuoi limiti.
+- Per idee, copy e dubbi semplici, puoi usare una chat Instant, che secondo la documentazione attuale non incide sulla quota condivisa per le chat testuali (salvo limiti applicabili).
+
+OBIETTIVO PRATICO
+Dedica il primo ciclo di lavoro al concept e a una singola scena di qualità. Se la quota residua è insufficiente, aspetta il reset. Soltanto dopo aver approvato quel risultato aggiungi il resto del sito. Non è necessario completarlo in una giornata. Il Plus può bastare con pazienza, ma non posso garantire che basti a uno specifico numero di iterazioni.
+
+Documentazione ufficiale:
+https://help.openai.com/it-it/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits
+https://help.openai.com/it-it/articles/11369540-using-codex-with-your-chatgpt-plan

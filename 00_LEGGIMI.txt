@@ -1,0 +1,35 @@
+RICCARDO'S WORLD — KIT DI AVVIO
+Versione 19 dicembre 2026 | Windows / PowerShell / Codex locale
+
+OBIETTIVO
+Rifare riccardonuzzone.dev come portfolio professionale immersivo: mondo voxel 3D originale e colorato, camera isometrica, avatar accompagnato dallo scroll, informazioni leggibili. Non un gioco da esplorare liberamente. Tutti i modelli sono generati via codice; niente Blender o servizi a pagamento.
+
+ORDINE ESATTO
+1. Estrai questo ZIP in una cartella separata dal sito esistente.
+2. Segui 01_SETUP_POWERSHELL.txt, fermandoti se un comando fallisce.
+3. Copia AGENTS.md, 02_MASTER_PROMPT.txt e 03_PROMPT_PER_FASI.txt nella root del nuovo progetto.
+4. Facoltativo ma consigliato: crea references/ e aggiungi 2-3 immagini locali di riferimento visivo (originali o immagini che hai diritto di usare come riferimento; non incorporarle nel sito). Non servono per iniziare.
+5. Se hai il testo/CV aggiornato del sito, salvalo in references/portfolio-content.txt. Il vecchio sito può contenere dati non più attuali: verifica le date e le aziende prima della pubblicazione.
+6. Apri Codex nella root (comando codex oppure seleziona la cartella nell'app). Accedi con il tuo account ChatGPT Plus, non con una chiave API.
+7. Primo messaggio a Codex, basta questo:
+   Leggi AGENTS.md e 02_MASTER_PROMPT.txt. Esegui solamente la fase A, poi fermati.
+8. Dopo aver approvato concept e storyboard, usa un prompt alla volta da 03_PROMPT_PER_FASI.txt. Non inviare tutte le fasi in un'unica richiesta.
+9. Leggi 04_RISPARMIO_TOKEN.txt prima di ogni sessione lunga.
+
+PERCHÉ QUESTO METODO
+AGENTS.md conserva le regole permanenti; il master prompt contiene una sola volta la visione; PROGRESS.md (creato da Codex) memorizza le decisioni e il prossimo passo. È possibile ripartire in una nuova sessione senza ripetere tutta la conversazione.
+
+Non è necessario attivare tanti agenti, generare immagini con AI, comprare asset o installare un motore fisico. Il codice e il rendering locale non consumano token durante la normale esecuzione del sito.
+
+RIFERIMENTI
+- https://nextjs.org/docs/app/api-reference/cli/create-next-app
+- https://github.com/vercel-labs/skills
+- https://github.com/anthropics/skills/tree/main/skills/frontend-design
+- https://skills.sh/cloudai-x/threejs-skills/threejs-react-three-fiber
+- https://github.com/vercel-labs/agent-skills
+- https://github.com/microsoft/playwright-cli
+- https://r3f.docs.pmnd.rs/advanced/scaling-performance
+- https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- https://help.openai.com/it-it/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits
+
+I comandi sono preparati per Windows e basati sulla documentazione consultata; non sono stati eseguiti sul tuo PC. Le versioni latest e le skill possono cambiare.
