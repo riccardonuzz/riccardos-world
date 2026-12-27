@@ -1,0 +1,519 @@
+@import "tailwindcss";
+@source "../app";
+
+:root {
+  color-scheme:light;
+  --paper:light-dark(#fff6e5,#161f31);
+  --ink:light-dark(#19343a,#f8eedc);
+  --accent:light-dark(#215d82,#a8d7f0);
+  --copper:light-dark(#cc6137,#f6ae82);
+  --tooltip-shadow:light-dark(#19343a30,#070b1680);
+  --sky-top:light-dark(#f5e8d1,#1b2846);
+  --sky-base:light-dark(#fff6e5,#354767);
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) { color-scheme:dark }
+}
+:root[data-theme="night"] { color-scheme:dark }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:has(.world.ready) { scroll-behavior:smooth }
+}
+
+body { background:var(--paper); color:var(--ink); font-family:"Trebuchet MS",Arial,sans-serif }
+.stage { min-height:100svh; padding: 6svh 7vw; display:flex; flex-direction:column }
+header { font-size:19px; letter-spacing:-.04em }
+.theme-selector {
+  display:inline-flex; flex:none; margin-inline-start:auto; gap:2px; padding:2px;
+  background:var(--paper); color:var(--accent); border:1px solid currentColor; border-radius:11px;
+}
+.theme-selector label { position:relative; cursor:pointer }
+.theme-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:8px }
+.theme-selector svg { width:18px; height:18px }
+.theme-selector :checked + .theme-icon { background:var(--accent); color:var(--paper) }
+.theme-selector :focus-visible + .theme-icon { outline:2px solid var(--accent); outline-offset:2px }
+.theme-selector label:hover .theme-icon { box-shadow:inset 0 0 0 1px currentColor }
+@media (max-width:350px) {
+  .theme-icon { width:32px }
+}
+@media (forced-colors:active) {
+  .theme-selector :checked + .theme-icon { outline:1px solid; outline-offset:-3px }
+  .theme-selector :checked:focus-visible + .theme-icon { outline:2px solid Highlight; outline-offset:2px }
+}
+section { margin:auto 0; padding: 48px 0 }
+h1 { font-size:clamp(54px,7vw,112px); letter-spacing:-.052em; line-height:.99 }
+.role { margin-top:26px; font-size:clamp(18px,1.8vw,30px); letter-spacing:-.035em; color:var(--accent) }
+.intro { font-size:clamp(17px,1.32vw,22px); line-height:1.55; margin-top:15px; max-width:min(32vw,38ch) }
+.world { position:fixed; inset:0; pointer-events:none }
+.world > div { position:absolute !important; inset:0 }
+.world canvas {
+  background:linear-gradient(var(--sky-top), var(--sky-base));
+  mask-image:linear-gradient(to right, #00000004, #0000000c 17%, #0000001a 29%, #00000036 36%, #000000ad 43%, #000 51%);
+}
+@media (aspect-ratio > 1/1) and (width > 760px) and (height > 480px) {
+  main:has(.ready) .stage { z-index:1; width:39%; padding-right:1vw }
+}
+.skill-targets button { position:absolute; left:0; top:0; pointer-events:auto; cursor:help; border-radius:4px; transform-origin:center center }
+.skill-targets button:hover, .skill-targets:not(:has(button:hover)) button:focus { outline:2px solid var(--accent); z-index:1 }
+.skill-targets button:hover::after, .skill-targets:not(:has(button:hover)) button:focus::after {
+  content:attr(aria-label); position:absolute; left:50%; bottom:calc(100% + 8px);
+  transform:translateX(calc(-50% + var(--shift))) rotate(var(--counter-angle,0deg)); white-space:nowrap; pointer-events:none;
+  background:var(--ink); color:var(--paper); border-radius:7px; padding:5px 10px;
+  font-size:14px; font-weight:bold; box-shadow:0 3px 8px var(--tooltip-shadow)
+}
+.cue { display:flex; color:var(--accent); font-weight:bold; font-size:15px; width:fit-content }
+.cue span { width:38px; height:38px; font-size:22px }
+.cue:focus-visible { outline:3px solid; outline-offset:6px }
+.chapter { position:relative }
+#arch { position:absolute; top:0; height:1px }
+main:has(.ready) .chapter:first-child { min-height:240svh }
+main:has(.ready) #arch { top:160svh }
+main:has(.ready) #skills { min-height:180svh }
+#trail-start, #lab-start { position:absolute; top:80svh }
+main:has(.ready) #projects { min-height:410svh }
+main:has(.ready) #overlook-start { position:absolute; top:310svh }
+main:has(.ready) #contact { min-height:180svh }
+#contact:focus { outline:none }
+#contact:focus-visible h2 { text-decoration:underline 2px var(--accent); text-underline-offset:.14em }
+#contact a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em }
+#contact a:focus-visible { outline:3px solid; outline-offset:3px }
+#contact address { display:grid; gap:1em; margin-top:.7em; font-size:clamp(17px,1.5vw,24px) }
+#contact nav { max-width:31vw; font-weight:bold; font-size:15px }
+#projects dt a { text-decoration:underline; text-underline-offset:.18em }
+#projects dt a:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+#projects:focus { outline:none }
+#projects:focus-visible h2 { text-decoration:underline 2px var(--accent); text-underline-offset:.14em }
+main:has(.ready) .career { min-height:180svh }
+.career:focus { outline:none }
+.career:focus-visible h2 { text-decoration:underline 2px var(--accent); text-underline-offset:.14em }
+.career section { max-width:30vw; padding-block:1svh }
+.career h2 { font-size:clamp(29px,3.55vw,64px) }
+.career li { position:relative; padding-left:1.26em; margin-top:2.6svh; font-size:clamp(15px,1.22vw,21px); line-height:1.3 }
+.career li::before { content:""; position:absolute; left:0; top:.27em; width:.6em; height:.6em; background:var(--accent); border-radius:2px; transform:rotate(45deg) }
+.career h3 { font-weight:bold; font-size:1.09em }
+.dates { color:var(--accent); font-weight:bold; font-size:.86em }
+#skills:focus { outline:none }
+#skills:focus-visible h2 { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:.1em; text-decoration-thickness:2px }
+h2 { font-size:clamp(44px,5vw,82px); line-height:1; letter-spacing:-.05em }
+dl { max-width:min(30vw,38ch); font-size:clamp(16px,1.25vw,21px); line-height:1.42 }
+dt { font-weight:bold; font-size:1.15em; color:var(--accent); margin:1em 0 .16em }
+@media (max-height:620px) {
+  #projects section { padding-block:0 }
+  #projects dt { margin-top:.3em }
+  .stage { padding-block: 3svh }
+  .career li { font-size:13px; margin-top:1.2svh }
+  section { padding:16px 0 }
+  h1 { font-size:44px }
+  .role,.intro { margin-top:6px }
+}
+@media (orientation:landscape) and (max-height:480px) {
+  header { font-size:15px }
+  header svg { width:27px;height:27px }
+  h1 { font-size:38px }
+  .stage { padding-inline:4vw }
+  .intro { font-size:14px; line-height:1.35 }
+  .role { font-size:15px }
+}
+@media (max-height:620px) {
+  dl { font-size:14px; line-height:1.22 }
+  dt { margin-top:.45em }
+  #skills section { padding-block:0 }
+  h2 { font-size:32px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .world { display:none }
+}
+
+.project-count, .project-stops { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  #projects[data-tour] {
+    .project-heading, .project-count, .project-stops { display:flex; align-items:center }
+    .project-heading { gap:clamp(12px,1.4vw,28px); margin-bottom:clamp(16px,4svh,44px) }
+    h2 { font-size:clamp(22px,2vw,38px); color:var(--accent); letter-spacing:-.03em }
+    .project-count { font-size:clamp(15px,1.22vw,23px); font-weight:bold; white-space:pre }
+    .project-count::before { content:""; width:clamp(26px,4vw,84px); height:2px; background:var(--copper); margin-right:clamp(12px,1.4vw,28px) }
+    dl { display:grid; max-width:100%; font-size:clamp(18px,1.78vw,34px); line-height:1.32 }
+    dd { text-wrap:balance }
+    .project-entry { grid-area:1/1; visibility:hidden; opacity:0 }
+    .project-entry[data-active] { visibility:visible; opacity:1; animation:project-in .28s ease-out }
+    dt { color:var(--ink); margin:0 0 .45em; font-size:clamp(32px,3.8vw,76px); line-height:1.02; letter-spacing:-.05em }
+    .project-entry:first-child dt { font-size:clamp(46px,5.6vw,108px); margin-bottom:.3em }
+    .project-entry:first-child dd { max-width:25ch; text-wrap:wrap }
+    dt a { text-decoration:none }
+    dt a:hover { text-decoration:underline; text-decoration-thickness:.045em }
+    dt a span { color:var(--accent); font-size:.55em; vertical-align:super }
+    .project-stops { margin:clamp(10px,2svh,28px) 0 0 -10px }
+    button { display:grid; place-items:center; width:38px; height:44px; cursor:pointer }
+    button::before { content:""; width:17px; height:17px; border:2px solid var(--accent); border-radius:50% }
+    button[aria-current=true]::before { background:var(--copper); border-color:var(--copper) }
+    button:hover::before { border-color:var(--copper) }
+    button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; border-radius:12px }
+  }
+}
+@keyframes project-in {
+  from { opacity:0; transform:translateY(6px) }
+}
+
+.content-details { margin-top:.5em; font-size:clamp(14px,1vw,18px); text-align:left }
+.content-details summary { width:fit-content; color:var(--accent); cursor:pointer; font-weight:bold }
+.content-details summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.content-detail-copy { margin:.6em 0; line-height:1.55 }
+.content-detail-copy > * + * { margin-top:.7em }
+.content-detail-copy h4 { font-weight:bold }
+.content-technologies { margin-top:.65em; color:var(--accent); font-size:clamp(14px,1vw,17px) }
+#skills .skills-catalog {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,1.8svh,20px) clamp(12px,1.4vw,25px);
+  max-width:none;
+  margin-top:clamp(16px,3svh,32px);
+  font-size:clamp(13px,1vw,17px);
+  line-height:1.32;
+}
+.skills-catalog dt {
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  margin:0 0 .25em;
+  overflow-wrap:anywhere;
+}
+.skill-logo { flex:none; width:1.55em; height:1.55em }
+@media (max-width:900px), (max-aspect-ratio:1/1), (max-height:620px) {
+  #skills .stage { position:relative }
+  #skills nav { margin-top:1.25rem }
+}
+#more-projects { position:relative; z-index:1; margin:0; justify-content:center }
+#more-projects a { text-decoration:underline; text-underline-offset:.18em }
+@media (aspect-ratio > 1/1) and (width > 760px) and (height > 480px) {
+  main:has(.ready) :is(.career,#projects) .stage { max-height:100svh }
+  main:has(.ready) .career section,
+  main:has(.ready) .stage:has(.content-details[open]) section,
+  main:has(.ready) #projects section {
+    min-height:0;
+    overflow-y:auto;
+    scrollbar-width:thin;
+    padding-inline:4px;
+    margin-inline:-4px;
+  }
+}
+#projects[data-tour] .project-entry:not([data-active]) .content-detail-copy { display:none }
+#projects[data-tour] .project-entry dd:has(details) { text-wrap:wrap }
+@media (max-height:620px) {
+  #projects[data-tour] {
+    section { margin:auto 0 }
+    .project-heading { margin-bottom:2svh }
+    dl { font-size:clamp(16px,2.4svh,23px) }
+    dt { font-size:clamp(28px,4.7svh,56px); margin-bottom:.3em }
+    .project-entry:first-child dt { font-size:clamp(36px,6svh,72px) }
+    .project-stops { margin-top:1svh }
+    .cue { margin-top:0 }
+  }
+}
+
+/* On narrow screens the text sits inside the full-bleed diorama. */
+@media (max-aspect-ratio:1/1), (max-width:760px), (max-height:480px) {
+  :root {
+    --chapter-rule:light-dark(#dbcdb5,#53637a);
+    --chapter-gutter:clamp(16px,6vw,48px);
+    --scroll-layout:stacked;
+  }
+  .world:not(.ready) { visibility:hidden }
+  .world canvas {
+    background:radial-gradient(ellipse at 76% 32%,var(--sky-top),var(--paper) 78%);
+    mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 85%,transparent);
+  }
+  .world .skill-targets { display:none }
+
+  main:has(.ready) :is(.chapter:first-child,#skills,.career,#projects,#contact) { min-height:0 }
+  main:not(:has(.ready)) :is(.chapter + .chapter,#more-projects,#more-projects + .chapter) {
+    border-top:1px solid var(--chapter-rule);
+  }
+  main .stage, main:has(.ready) .stage {
+    position:relative;
+    min-height:0;
+    padding:clamp(24px,5svh,52px) var(--chapter-gutter);
+  }
+  main .stage > * { width:100%; max-width:43rem; margin-inline:auto }
+  main:has(.ready) .stage { z-index:1 }
+  .stage section {
+    margin-block:0;
+    max-width:43rem;
+    padding:0;
+    overflow:visible;
+  }
+  .stage > .cue { width:fit-content; margin-inline-start:0 }
+  main > .chapter:first-child .stage {
+    gap:clamp(16px,3svh,32px);
+    padding-block:clamp(16px,3svh,32px);
+  }
+  main:has(.ready) > .chapter:first-child .stage {
+    min-height:100svh;
+    padding-block-end:clamp(32px,8svh,80px);
+  }
+  main:has(.ready) > .chapter:first-child .stage section {
+    padding-top:clamp(12px,4svh,40px);
+  }
+  main:has(.ready) > .chapter:first-child .cue { margin-top:auto }
+  main:has(.ready) .chapter:not(:first-child) .stage {
+    align-items:flex-start;
+    padding-block-start:clamp(154px,34svh,340px);
+    padding-inline-end:clamp(28px,11vw,140px);
+  }
+  main:has(.ready) .chapter:not(:first-child) .stage > * { margin-inline:0 }
+  main:has(.ready) :is(#skills,#contact) .stage section,
+  main:has(.ready) #more-projects,
+  main:has(.ready) #contact nav,
+  main:has(.ready) :is(.career h2,#projects .project-heading,.career li,#projects .project-entry) {
+    background:color-mix(in srgb,var(--paper) 97%,transparent);
+    border:1px solid var(--chapter-rule);
+    border-radius:18px;
+    box-shadow:0 6px 22px color-mix(in srgb,var(--tooltip-shadow) 72%,transparent);
+  }
+  main:has(.ready) :is(#skills,#contact) .stage section {
+    padding:clamp(14px,4.4vw,27px);
+  }
+  main:has(.ready) #more-projects {
+    width:min(calc(100% - var(--chapter-gutter) - clamp(28px,11vw,140px)),43rem);
+    margin-inline-start:var(--chapter-gutter);
+  }
+  main:has(.ready) :is(.stage > .cue,#skills nav .cue) {
+    width:fit-content;
+    padding:4px 14px 4px 5px;
+    background:var(--paper);
+    border:1px solid var(--chapter-rule);
+    border-radius:50px;
+  }
+  #arch, main:has(.ready) #arch { top:auto; bottom:clamp(100px,24svh,240px) }
+  #overlook-start, main:has(.ready) #overlook-start { top:auto; bottom:56px }
+  #trail-start { top:70% }
+  #lab-start { top:75% }
+  main:has(.ready) #contact { min-height:118svh }
+  main:has(.ready) #contact .stage {
+    position:sticky;
+    min-height:100svh;
+  }
+
+  header { font-size:clamp(14px,4vw,18px); line-height:1.15 }
+  header > svg { width:32px; height:32px; flex:none }
+  .theme-icon { width:36px; height:36px }
+  h1 { font-size:clamp(42px,14vw,80px) }
+  h2, .career h2 { font-size:clamp(30px,8.2vw,57px) }
+  .role { margin-top:12px; font-size:clamp(18px,4.6vw,24px) }
+  .intro { max-width:44ch; margin-top:8px; font-size:clamp(16px,3.8vw,19px); line-height:1.45 }
+  dl { max-width:100%; font-size:16px; line-height:1.45 }
+  .cue { min-height:44px; margin-top:20px; font-size:15px }
+  .cue span { width:34px; height:34px; flex:none }
+  main > .chapter:first-child .cue, #skills nav .cue { margin-top:0 }
+  #contact nav { max-width:43rem; margin-top:24px; gap:0 16px }
+  main:has(.ready) #contact nav { padding:4px 16px; margin-top:12px }
+  #contact nav a { display:flex; align-items:center; min-height:44px }
+  #contact address { overflow-wrap:anywhere }
+  :is(.career,#projects,#more-projects) :is(li,.project-entry) {
+    margin:0;
+    padding-block:18px;
+    border-bottom:1px solid var(--chapter-rule);
+  }
+  :is(.career ol,#projects dl,#more-projects dl) { margin-top:12px }
+  .career li { font-size:16px; line-height:1.4 }
+  .career li::before { top:1.55em }
+  .project-entry dt { margin-top:0; font-size:clamp(20px,5vw,25px) }
+  .content-details summary { min-height:44px; padding-block:10px; line-height:24px }
+  .content-details { font-size:15px }
+  #skills .skills-catalog { gap:0 16px; font-size:14px; line-height:1.42 }
+  .skills-catalog > div { padding-block:12px; border-bottom:1px solid var(--chapter-rule) }
+  main:has(.ready) :is(.career h2,#projects .project-heading) {
+    width:fit-content;
+    padding:10px 16px 12px;
+  }
+  main:has(.ready) :is(.career ol,#projects dl) {
+    display:grid;
+    gap:clamp(18px,4svh,40px);
+  }
+  main:has(.ready) :is(.career li,#projects .project-entry) {
+    padding-block:16px 12px;
+    padding-inline-end:16px;
+  }
+  main:has(.ready) #projects .project-entry { padding-inline-start:16px }
+  main:has(.ready) .career li { padding-inline-start:36px }
+  main:has(.ready) .career li::before { left:16px; top:1.35em }
+}
+
+@media (orientation:landscape) and (max-width:760px), (orientation:landscape) and (max-height:480px) {
+  .world canvas { mask-image:linear-gradient(to right,transparent 39%,#0003 52%,#000 66%) }
+  main:has(.ready) .chapter:not(:first-child) .stage,
+  main:has(.ready) > .chapter:first-child .stage { padding:20px var(--chapter-gutter) }
+  main:has(.ready) .stage > :is(header,section,nav) { max-width:48vw; margin-inline:0 }
+  h1 { font-size:clamp(38px,12svh,56px) }
+  h2, .career h2 { font-size:clamp(28px,8svh,40px) }
+  .intro { max-width:34ch; font-size:clamp(15px,3.8svh,18px) }
+}
+
+@media (max-aspect-ratio:1/1), (max-width:760px), (max-height:480px) {
+  main:not(:has(.ready)) #skills .skills-catalog { grid-template-columns:1fr }
+  main:has(.ready) #skills { min-height:calc(175svh + var(--skill-count) * 29svh) }
+  main:has(.ready) #skills #trail-start { top:calc(100% - 25svh) }
+  main:has(.ready) #skills .stage {
+    position:sticky; top:0; height:100svh; min-height:0;
+    padding:0 var(--chapter-gutter); justify-content:flex-start;
+  }
+  main:has(.ready) #skills .stage section {
+    position:relative; height:100%; width:100%; max-width:none;
+    padding:0; border:0; border-radius:0; box-shadow:none; background:none;
+  }
+  main:has(.ready) #skills h2 {
+    position:absolute; top:1.6svh; left:0; margin:0;
+    transform:translateY(var(--skill-title-shift,0px));
+    font-size:clamp(44px,13vw,80px); line-height:1; letter-spacing:-.055em;
+  }
+  main:has(.ready) #skills .skills-catalog {
+    position:absolute; top:53svh; left:0; margin:0;
+    display:block; width:63vw; max-height:40svh; overflow:hidden;
+    mask-image:linear-gradient(black 88%,transparent);
+  }
+  main:has(.ready) #skills .skills-catalog > div { padding:0; border:0 }
+  main:has(.ready) #skills .skills-catalog dt {
+    font-size:clamp(15px,4.2vw,21px); line-height:1.15; gap:.45em;
+    margin:0; min-height:2.4em; color:var(--ink);
+  }
+  main:has(.ready) #skills .skills-catalog dd {
+    font-size:clamp(15px,4.3vw,20px); line-height:1.36; margin:0 0 .65em; max-width:27ch;
+  }
+  main:has(.ready) #skills [data-position=active] dt {
+    font-size:clamp(23px,6.6vw,35px); letter-spacing:-.035em; min-height:1.45em;
+  }
+  main:has(.ready) #skills :is([data-position=past],[data-position=next] dd,[data-position=active] + div + div + div ~ div) {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  main:has(.ready) #skills nav {
+    position:absolute; bottom:1.5svh; inset-inline:var(--chapter-gutter); width:auto; margin:0; gap:8px;
+  }
+  main:has(.ready) #skills nav .cue { font-size:13px }
+  main:has(.ready) #skills .stage section::before {
+    content:""; position:absolute; inset:47% 20% 0 calc(-1 * var(--chapter-gutter));
+    background:linear-gradient(90deg,var(--paper) 58%,transparent);
+    mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent); pointer-events:none;
+  }
+}
+@media (orientation:landscape) and (max-width:760px), (orientation:landscape) and (max-height:480px) {
+  main:has(.ready) #skills h2 { font-size:clamp(34px,10svh,48px) }
+  main:has(.ready) #skills .skills-catalog { top:25svh; width:43vw; max-height:54svh }
+  main:has(.ready) #skills .skills-catalog dd { font-size:16px }
+}
+
+.landmark-line { display:none }
+@media (max-aspect-ratio:1/1), (max-width:760px), (max-height:480px) {
+  /* The HTML scrolls past a fixed cutaway of the same continuous world. */
+  main[data-landmarks] .world.ready { z-index:2 }
+  main[data-landmarks] .world.ready canvas {
+    mask-image:linear-gradient(to bottom,black 36%,transparent 45%);
+  }
+  main[data-landmarks] .landmark-line {
+    display:block; position:absolute; inset:0; width:100%; height:100%;
+    pointer-events:none; fill:none; stroke:var(--copper); stroke-width:1.25; opacity:.86;
+  }
+  main:has(.ready) :is(.career,#projects,#contact).chapter .stage {
+    position:relative; min-height:100svh; padding:45svh var(--chapter-gutter) 8svh;
+  }
+  main:has(.ready) :is(.career,#projects,#contact) .stage section,
+  main:has(.ready) :is(.career h2,#projects .project-heading,.career li,#projects .project-entry,#contact nav,#more-projects) {
+    background:none; box-shadow:none; border:0; border-radius:0; padding:0;
+  }
+  main:has(.ready) :is(.career,#projects,#contact) .stage section { max-width:none }
+  main:has(.ready) :is(.career,#projects,#contact) h2, main:has(.ready) #more-projects h2 {
+    margin:0; font-size:clamp(34px,10.4vw,65px); line-height:1; letter-spacing:-.055em;
+  }
+  main:has(.ready) :is(.career ol,#projects dl) {
+    margin:clamp(16px,3svh,30px) 0 0; gap:0; max-width:100%;
+  }
+  main:has(.ready) :is(.career li,#projects .project-entry) {
+    min-height:24svh; padding:12px 0 24px; border-top:1px solid var(--chapter-rule);
+  }
+  main:has(.ready) .career li::before { content:none }
+  main:has(.ready) .career h3, main:has(.ready) #projects .project-entry dt {
+    font-size:clamp(22px,6.6vw,36px); letter-spacing:-.035em; line-height:1.08;
+    margin:.14em 0; color:var(--ink);
+  }
+  main:has(.ready) .career .dates { color:var(--accent); font-size:.86rem }
+  main:has(.ready) :is(.career li,#projects dd) { font-size:clamp(16px,4.2vw,20px); line-height:1.4 }
+  main:has(.ready) :is(.career,#projects) .content-details { margin-top:.4em }
+  main:has(.ready) :is(.career,#projects) summary { color:var(--accent); font-weight:bold }
+  main:has(.ready) #more-projects { width:auto; margin:0; padding:45svh var(--chapter-gutter) 8svh }
+  main:has(.ready) #contact { min-height:112svh }
+  main:has(.ready) #contact .stage section { padding:0 }
+  main:has(.ready) #contact .role {
+    font-size:clamp(25px,7vw,40px); line-height:1.1; color:var(--ink); margin:3svh 0 .45em;
+  }
+  main:has(.ready) #contact address { gap:8px; margin:0 }
+  main:has(.ready) #contact address a { display:inline-flex; align-items:center; min-height:44px }
+  main:has(.ready) #contact nav {
+    border-top:1px solid var(--chapter-rule); margin-top:3svh; padding-top:.5rem; gap:0 18px;
+  }
+  main:has(.ready) :is(.career,#projects,#contact) :is(a,summary) { scroll-margin-block:46svh 1rem }
+  main:has(.ready) > .chapter:first-child .cue {
+    border:0; padding-inline-start:0; background:none;
+  }
+}
+@media (orientation:landscape) and (max-width:760px), (orientation:landscape) and (max-height:480px) {
+  main[data-landmarks] .world.ready canvas { mask-image:linear-gradient(to right,transparent 46%,black 58%) }
+  main[data-landmarks] .landmark-line { display:none }
+  main:has(.ready) :is(.career,#projects,#contact).chapter .stage {
+    padding:6svh var(--chapter-gutter); min-height:100svh;
+  }
+  main:has(.ready) :is(.career,#projects,#contact) .stage > * { width:43vw; max-width:43vw }
+  main:has(.ready) :is(.career,#projects,#contact) h2 { font-size:clamp(28px,8svh,42px) }
+  main:has(.ready) :is(.career,#projects,#contact) :is(a,summary) { scroll-margin-block:1rem }
+}
+@media (max-aspect-ratio:1/1), (max-width:760px), (max-height:480px) {
+  main:has(.ready) [data-landmark] { position:relative }
+  main:has(.ready) [data-landmark]::before {
+    content:""; position:absolute; left:-12px; top:50%;
+    width:6px; height:6px; border-radius:50%; transform:translateY(-50%);
+    background:var(--copper);
+  }
+  main:has(.ready) #contact address > a {
+    width:fit-content; font-weight:bold; font-size:clamp(18px,5vw,25px);
+    text-decoration-thickness:1px; text-underline-offset:.25em;
+  }
+}
+
+/* The first view is the actual studio rendered in both lighting conditions.
+   Keep the title, controls and chapter in place while the live renderer starts. */
+@media (prefers-reduced-motion:no-preference) {
+  main {
+    --studio-day:url("/studio/wide-day.webp");
+    --studio-night:url("/studio/wide-night.webp");
+    --studio-image:var(--studio-day);
+  }
+  :root[data-theme="night"] main { --studio-image:var(--studio-night) }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="day"]) main { --studio-image:var(--studio-night) }
+  }
+  main:not(:has(.ready)) > .chapter:first-child .stage::before {
+    content:""; position:absolute; inset:0 auto 0 0; width:100vw; z-index:-1;
+    background:var(--paper) var(--studio-image) center / cover no-repeat;
+    pointer-events:none;
+  }
+  @media (aspect-ratio > 1/1) and (width > 760px) and (height > 480px) {
+    main > .chapter:first-child { min-height:240svh }
+    main > .chapter:first-child .stage { z-index:1; width:39%; padding-right:1vw }
+  }
+  @media (max-aspect-ratio:1/1), (max-width:760px), (max-height:480px) {
+    main {
+      --studio-day:url("/studio/portrait-day.webp");
+      --studio-night:url("/studio/portrait-night.webp");
+    }
+    main > .chapter:first-child .stage {
+      z-index:1; min-height:100svh; padding-block-end:clamp(32px,8svh,80px);
+    }
+    main > .chapter:first-child .stage section { padding-top:clamp(12px,4svh,40px) }
+    main > .chapter:first-child .cue { margin-top:auto; padding-block:4px; padding-inline-end:14px }
+  }
+  @media (orientation:landscape) and (max-width:760px), (orientation:landscape) and (max-height:480px) {
+    main {
+      --studio-day:url("/studio/landscape-day.webp");
+      --studio-night:url("/studio/landscape-night.webp");
+    }
+    main > .chapter:first-child .stage { padding:20px var(--chapter-gutter) }
+    main > .chapter:first-child .stage > :is(header,section,nav) { max-width:48vw; margin-inline:0 }
+  }
+}
